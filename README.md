@@ -1,342 +1,36 @@
-# Contributor Compass 🧭
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-> **Zero to Contributor in Under 5 Minutes**
+## Getting Started
 
-An AI-powered tool that transforms any GitHub repository into a guided tour, helping new developers become open-source contributors with intelligent analysis, interactive visualizations, and personalized challenges.
+First, run the development server:
 
-[![Made with Next.js](https://img.shields.io/badge/Made%20with-Next.js%2014-black)](https://nextjs.org/)
-[![Powered by Claude](https://img.shields.io/badge/Powered%20by-Claude%203.7-orange)](https://www.anthropic.com/)
-[![Deploy with Vercel](https://img.shields.io/badge/Deploy%20with-Vercel-black)](https://vercel.com)
-
----
-
-## 🌟 Features
-
-### 🎯 Smart Contribution Guidance
-- **Color-coded file tree** indicates contribution difficulty
-  - 🟢 **Green**: Beginner-friendly files (low complexity, well-tested)
-  - 🟡 **Yellow**: Intermediate files (moderate complexity)
-  - 🔴 **Red**: Critical/advanced files (core infrastructure)
-- **Readiness scoring algorithm** analyzes:
-  - Cyclomatic complexity
-  - Test coverage
-  - Dependency relationships
-  - File size and type
-
-### 🗺️ Architecture Visualization
-- **Interactive dependency graphs** powered by React Flow
-- **Expandable folder tree** with module clustering
-- **Entry point detection** to understand code flow
-- **Drag, zoom, and pan** to explore relationships
-
-### 💬 AI-Powered Chat
-- **Ask questions about the codebase** in natural language
-- **Claude 3.7 Sonnet** with 200K context window (fits entire repos!)
-- **File references** with direct GitHub links
-- **Code snippets** and explanations
-- **Confidence scoring** on answers
-
-### 🎯 PR Challenge Generator
-- **Personalized starter tasks** based on skill level
-- **Beginner/Intermediate/Advanced** difficulty options
-- **Includes**:
-  - File locations and line numbers
-  - Coding patterns to follow
-  - Test requirements
-  - Acceptance criteria
-  - Time estimates
-
----
-
-## 🚀 Tech Stack
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| **Frontend** | Next.js 14 (App Router) | React framework with serverless functions |
-| **UI Library** | Shadcn UI + Tailwind CSS | Modern, accessible components |
-| **Visualization** | React Flow | Interactive node-based graphs |
-| **AI Model** | Claude 3.7 Sonnet | Code understanding and analysis |
-| **Code Parsing** | Tree-sitter | AST-based code analysis |
-| **Caching** | Vercel KV (Redis) | Fast analysis caching |
-| **Deployment** | Vercel | Zero-config, auto-scaling |
-
----
-
-## 📦 Installation
-
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-- GitHub Personal Access Token
-- Anthropic API Key
-
-### Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-org/contributor-compass.git
-   cd contributor-compass
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables**
-   
-   Create a `.env.local` file:
-   ```bash
-   # GitHub API
-   GITHUB_TOKEN=ghp_your_github_token_here
-   
-   # Anthropic API
-   ANTHROPIC_API_KEY=sk-ant-your_api_key_here
-   
-   # Redis (Vercel KV)
-   REDIS_URL=redis://default:xxxxx@redis.upstash.io:6379
-   
-   # Environment
-   NODE_ENV=development
-   ```
-
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open the app**
-   
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
----
-
-## 🎯 Usage
-
-### Analyze a Repository
-
-1. **Paste a GitHub URL** on the landing page
-   ```
-   https://github.com/facebook/react
-   ```
-
-2. **Wait for analysis** (typically 30-60 seconds)
-   - Fetches repository metadata
-   - Parses code with Tree-sitter
-   - Builds dependency graph
-   - Scores contribution readiness
-   - Generates AI overview
-
-3. **Explore the dashboard**
-   - Browse the color-coded file tree
-   - View interactive architecture diagrams
-   - Identify entry points
-
-### Chat with the Codebase
-
-1. **Ask questions** in natural language:
-   - "Where is authentication handled?"
-   - "Which files should I start with as a beginner?"
-   - "How does the routing work?"
-
-2. **Get AI-powered answers** with:
-   - File references
-   - Code snippets
-   - GitHub direct links
-   - Confidence scores
-
-### Generate a PR Challenge
-
-1. **Select your skill level**:
-   - Beginner
-   - Intermediate
-   - Advanced
-
-2. **Receive a curated challenge** with:
-   - Task description
-   - Files to modify
-   - Coding patterns
-   - Test requirements
-   - Acceptance criteria
-
----
-
-## 📁 Project Structure
-
-```
-contributor-compass/
-├── src/
-│   ├── app/                      # Next.js App Router
-│   │   ├── page.tsx             # Landing page
-│   │   ├── dashboard/           # Dashboard routes
-│   │   └── api/                 # API routes
-│   │       ├── analyze/         # Repository analysis
-│   │       ├── chat/            # AI chat endpoint
-│   │       └── challenge/       # Challenge generation
-│   │
-│   ├── components/              # React components
-│   │   ├── ui/                 # Shadcn UI primitives
-│   │   ├── dashboard/          # Dashboard components
-│   │   └── analysis/           # Visualization components
-│   │
-│   ├── lib/                    # Business logic
-│   │   ├── services/           # External service clients
-│   │   │   ├── github.ts       # GitHub API
-│   │   │   ├── parser.ts       # Tree-sitter
-│   │   │   ├── analysis.ts     # Code analysis
-│   │   │   ├── claude.ts       # Claude API
-│   │   │   └── cache.ts        # Redis operations
-│   │   │
-│   │   ├── utils/              # Utility functions
-│   │   │   ├── scoring.ts      # Readiness algorithm
-│   │   │   └── graphBuilder.ts # Dependency graphs
-│   │   │
-│   │   └── types/              # TypeScript types
-│   │
-│   └── hooks/                  # Custom React hooks
-│
-├── public/                     # Static assets
-├── design.md                   # Design document
-├── requirements.md             # Requirements specification
-└── README.md                   # This file
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
----
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## 🔒 Security
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-- **Input validation** on all GitHub URLs
-- **Rate limiting** per IP address
-  - Analysis: 10 per hour
-  - Chat: 30 per minute
-  - Challenge: 5 per hour
-- **Content Security Policy** headers
-- **Environment variable encryption** via Vercel
-- **API key rotation** best practices
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
----
+## Learn More
 
-## 🚀 Deployment
+To learn more about Next.js, take a look at the following resources:
 
-### Deploy to Vercel (Recommended)
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-1. **Push to GitHub**
-   ```bash
-   git push origin main
-   ```
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-2. **Import to Vercel**
-   - Connect your GitHub repository
-   - Configure environment variables
-   - Deploy automatically
+## Deploy on Vercel
 
-3. **Set up Vercel KV**
-   - Add Redis integration
-   - Update `REDIS_URL` in environment variables
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-### Environment Variables (Production)
-
-Set these in your Vercel dashboard:
-- `GITHUB_TOKEN`
-- `ANTHROPIC_API_KEY`
-- `REDIS_URL`
-- `NODE_ENV=production`
-
----
-
-## 🧪 API Endpoints
-
-### `POST /api/analyze`
-Analyze a GitHub repository
-
-**Request:**
-```json
-{
-  "url": "https://github.com/owner/repo",
-  "skipCache": false
-}
-```
-
-**Response:**
-```json
-{
-  "repoId": "owner/repo",
-  "repository": { ... },
-  "files": [ ... ],
-  "dependencyGraph": { ... },
-  "entryPoints": [ ... ],
-  "architectureOverview": "...",
-  "cached": true
-}
-```
-
-### `POST /api/chat`
-Chat with the codebase
-
-**Request:**
-```json
-{
-  "repoId": "owner/repo",
-  "question": "Where is authentication handled?",
-  "history": [ ... ]
-}
-```
-
-### `POST /api/challenge`
-Generate PR challenge
-
-**Request:**
-```json
-{
-  "repoId": "owner/repo",
-  "skillLevel": "beginner"
-}
-```
-
----
-
-## 🎨 Design Philosophy
-
-- **Beginner-first**: Optimized for newcomers to open source
-- **AI-augmented**: Leverages Claude for intelligent insights
-- **Visual learning**: Interactive diagrams over text walls
-- **Action-oriented**: From exploration to contribution quickly
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! This is an open-source project designed to help others contribute to open source. 
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👥 Team
-
-**Twice the Caffeine**
-- **Team Leader**: Shashank Sharma
-
----
-
-## 🙏 Acknowledgments
-
-- [Next.js](https://nextjs.org/) for the amazing framework
-- [Anthropic](https://www.anthropic.com/) for Claude API
-- [Tree-sitter](https://tree-sitter.github.io/) for code parsing
-- [React Flow](https://reactflow.dev/) for graph visualization
-- [Vercel](https://vercel.com/) for seamless deployment
-
----
-
-**Built with ❤️ to democratize open-source contributions**
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
